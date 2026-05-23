@@ -1,0 +1,91 @@
+## .NET / Visual Studio / Rider
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# NuGet
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nupkg
+**/[Pp]ackages/[Rr]epository[Bb]uild/**
+*.nuget.props
+*.nuget.targets
+
+# Visual Studio
+.vs/
+*.sln.ide/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+
+# VS Code
+.vscode/
+**/launch.json
+**/settings.json
+**/tasks.json
+
+# Rider
+.idea/
+*.sln.iml
+
+# User-specific
+*.rsuser
+
+# WPF generated
+*_i.c
+*_p.c
+*.cdf-ms
+*.cache
+*.resx
+
+# Auto-generated
+*.Generated.cs
+*.g.cs
+*.g.i.cs
+*.pgc
+*.pgd
+*.rsp
+*.sbr
+*.tlb
+*.tli
+*.tlh
+*.tmp_proj
+*.vspscc
+*.vssscc
+*.bimap
+*.bimap.gen
+
+# Obfuscation
+*_wpftmp.csproj
+[Dd]otTrace.*
+
+# JetBrains
+*.DotSettings.user
+*.DotSettings
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+__MACOSX/
+
+# Claude Code
+.claude/

@@ -1,0 +1,207 @@
+<Window x:Class="UEPackageTool.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="UE 插件编译工具"
+        Width="860" Height="660" MinWidth="660" MinHeight="460"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource BrushBgPrimary}"
+        FontFamily="Segoe UI" FontSize="13">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="36" />
+            <RowDefinition Height="1" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="1" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="1" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="24" />
+        </Grid.RowDefinitions>
+
+        <!-- ══════ VS Code-style Title Bar ══════ -->
+        <Grid Grid.Row="0" Background="{DynamicResource BrushBgSecondary}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <!-- App Title -->
+            <TextBlock Grid.Column="0"
+                       Text="UE 插件编译工具"
+                       FontSize="12" FontWeight="SemiBold"
+                       Foreground="{DynamicResource BrushTextPrimary}"
+                       VerticalAlignment="Center" Margin="16,0,0,0" />
+
+            <!-- Theme Toggle -->
+            <Button x:Name="ThemeBtn" Grid.Column="2"
+                    Content="浅色"
+                    Style="{StaticResource TitleBarButton}"
+                    Margin="0,0,8,0"
+                    Click="ThemeBtn_Click" />
+        </Grid>
+
+        <Rectangle Grid.Row="1" Fill="{DynamicResource BrushBorder}" />
+
+        <!-- ══════ Config Section ══════ -->
+        <Grid Grid.Row="2" Margin="16,12">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="80" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Engine -->
+            <TextBlock Grid.Row="0" Grid.Column="0"
+                       Text="Engine"
+                       Foreground="{DynamicResource BrushTextSecondary}"
+                       VerticalAlignment="Center" Margin="0,0,0,6" />
+            <ComboBox x:Name="EngineCombo" Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2"
+                      DisplayMemberPath="DisplayName" Height="28"
+                      SelectionChanged="OnConfigChanged" Margin="0,0,0,6" />
+
+            <!-- Plugin -->
+            <TextBlock Grid.Row="1" Grid.Column="0"
+                       Text="Plugin"
+                       Foreground="{DynamicResource BrushTextSecondary}"
+                       VerticalAlignment="Center" Margin="0,0,0,6" />
+            <TextBox x:Name="PluginPathBox" Grid.Row="1" Grid.Column="1"
+                     IsReadOnly="True" Height="28" VerticalContentAlignment="Center"
+                     Margin="0,0,4,6" />
+            <Button Grid.Row="1" Grid.Column="2" Content="Browse…"
+                    Width="68" Height="28" Margin="0,0,0,6"
+                    Click="BrowsePlugin_Click" />
+
+            <!-- Output -->
+            <TextBlock Grid.Row="2" Grid.Column="0"
+                       Text="Output"
+                       Foreground="{DynamicResource BrushTextSecondary}"
+                       VerticalAlignment="Center" Margin="0,0,0,6" />
+            <TextBox x:Name="OutputPathBox" Grid.Row="2" Grid.Column="1"
+                     IsReadOnly="True" Height="28" VerticalContentAlignment="Center"
+                     Margin="0,0,4,6" />
+            <Button Grid.Row="2" Grid.Column="2" Content="Browse…"
+                    Width="68" Height="28" Margin="0,0,0,6"
+                    Click="BrowseOutput_Click" />
+
+            <!-- Platforms -->
+            <TextBlock Grid.Row="3" Grid.Column="0"
+                       Text="Platforms"
+                       Foreground="{DynamicResource BrushTextSecondary}"
+                       VerticalAlignment="Center" />
+            <WrapPanel Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,4,0,0">
+                <CheckBox x:Name="PlatformWin64" Content="Win64" IsChecked="True"
+                          Checked="OnConfigChanged" Unchecked="OnConfigChanged" />
+                <CheckBox x:Name="PlatformLinux" Content="Linux"
+                          Margin="14,0,0,0"
+                          Checked="OnConfigChanged" Unchecked="OnConfigChanged" />
+                <CheckBox x:Name="PlatformMac" Content="Mac"
+                          Margin="14,0,0,0"
+                          Checked="OnConfigChanged" Unchecked="OnConfigChanged" />
+                <CheckBox x:Name="PlatformAndroid" Content="Android"
+                          Margin="14,0,0,0"
+                          Checked="OnConfigChanged" Unchecked="OnConfigChanged" />
+                <CheckBox x:Name="PlatformIOS" Content="iOS"
+                          Margin="14,0,0,0"
+                          Checked="OnConfigChanged" Unchecked="OnConfigChanged" />
+            </WrapPanel>
+        </Grid>
+
+        <Rectangle Grid.Row="3" Fill="{DynamicResource BrushBorder}" />
+
+        <!-- ══════ Command Preview & Toolbar ══════ -->
+        <Border Grid.Row="4" Background="{DynamicResource BrushBgTertiary}" Padding="16,8">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- Command line -->
+                <Grid Grid.Row="0" Margin="0,0,0,6">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="$"
+                               Foreground="{DynamicResource BrushAccentGreen}"
+                               FontFamily="Consolas" FontSize="11"
+                               VerticalAlignment="Center" Margin="0,0,6,0" />
+                    <TextBox Grid.Column="1" x:Name="CommandPreviewBox"
+                             Background="Transparent"
+                             Foreground="{DynamicResource BrushAccentYellow}"
+                             FontFamily="Consolas" FontSize="11"
+                             TextWrapping="NoWrap"
+                             VerticalContentAlignment="Center"
+                             IsReadOnly="True" BorderThickness="0" Padding="0" />
+                    <Button Grid.Column="2" x:Name="CopyBtn"
+                            Style="{StaticResource TitleBarButton}"
+                            Content="Copy"
+                            FontSize="11" Padding="8,2"
+                            Margin="8,0,0,0"
+                            Click="CopyCommand_Click" />
+                </Grid>
+
+                <!-- Action buttons -->
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Button x:Name="BuildBtn" Grid.Column="0"
+                            Style="{DynamicResource PrimaryButton}"
+                            Content="▶ 编译插件"
+                            FontSize="12" Padding="16,5"
+                            Click="Build_Click" />
+                    <Button Grid.Column="1" Content="清除日志"
+                            Style="{StaticResource TitleBarButton}"
+                            FontSize="11" Padding="10,3"
+                            Margin="6,0,0,0"
+                            Click="ClearLog_Click" />
+                    <Button Grid.Column="2" Content="复制命令"
+                            Style="{StaticResource TitleBarButton}"
+                            FontSize="11" Padding="10,3"
+                            Margin="6,0,0,0"
+                            Click="CopyCommand_Click"
+                            Visibility="Collapsed" />
+                    <TextBlock Grid.Column="3" x:Name="StatusText"
+                               Foreground="{DynamicResource BrushTextSecondary}"
+                               VerticalAlignment="Center" FontSize="11"
+                               Margin="12,0,0,0" />
+                </Grid>
+            </Grid>
+        </Border>
+
+        <Rectangle Grid.Row="5" Fill="{DynamicResource BrushBorder}" />
+
+        <!-- ══════ Log Area ══════ -->
+        <Border Grid.Row="6" Background="{DynamicResource BrushBgLog}">
+            <RichTextBox x:Name="LogBox"
+                         Background="Transparent"
+                         BorderThickness="0"
+                         FontFamily="Consolas" FontSize="10"
+                         IsReadOnly="True"
+                         IsDocumentEnabled="True"
+                         VerticalScrollBarVisibility="Visible" />
+        </Border>
+
+        <!-- ══════ Status Bar ══════ -->
+        <StatusBar Grid.Row="7" Padding="16,0">
+            <StatusBarItem>
+                <TextBlock x:Name="ReadyStatus" Text="就绪"
+                           FontSize="11"
+                           Foreground="{DynamicResource BrushTextSecondary}" />
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>
