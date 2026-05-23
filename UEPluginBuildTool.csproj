@@ -5,10 +5,14 @@
     <TargetFramework>net9.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
     <Nullable>enable</Nullable>
-    <AssemblyName>UEPackageTool</AssemblyName>
-    <RootNamespace>UEPackageTool</RootNamespace>
+    <AssemblyName>UEPluginBuildTool</AssemblyName>
+    <RootNamespace>UEPluginBuildTool</RootNamespace>
     <ApplicationIcon>app.ico</ApplicationIcon>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="app.ico" />
+  </ItemGroup>
 
   <PropertyGroup Condition="'$(Configuration)'=='Release'">
     <DebuggerSupport>false</DebuggerSupport>

@@ -8,8 +8,9 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 
-namespace UEPackageTool;
+namespace UEPluginBuildTool;
 
 public partial class MainWindow : Window
 {
@@ -46,11 +47,22 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        LoadIcon();
         Loaded += (s, e) => { _loaded = true; OnLoaded(s, e); };
         SourceInitialized += (s, e) => SetDarkTitleBar(((App)Application.Current).IsDarkTheme);
         _runner.OutputLineReceived += OnOutputLine;
         _runner.ProcessExited += OnProcessExited;
         LogBox.PreviewMouseWheel += LogBox_PreviewMouseWheel;
+    }
+
+    private void LoadIcon()
+    {
+        try
+        {
+            var uri = new Uri("pack://application:,,,/app.ico");
+            Icon = BitmapFrame.Create(uri, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad);
+        }
+        catch { /* icon is optional — app works without it */ }
     }
 
     private void OnLoaded(object sender, RoutedEventArgs e)
@@ -65,7 +77,7 @@ public partial class MainWindow : Window
         }
         else
         {
-            ReadyStatus.Text = "未找到引擎安装目录。请配置 F:\\EpicGames\\UE_*";
+            ReadyStatus.Text = "未找到引擎安装目录";
         }
 
         UpdateCommandPreview();
@@ -404,7 +416,9 @@ public partial class MainWindow : Window
         var hwnd = new WindowInteropHelper(this).Handle;
         if (hwnd == IntPtr.Zero) return;
         int value = dark ? 1 : 0;
-        DwmSetWindowAttribute(hwnd, DWMWA_USE_IMMERSIVE_DARK_MODE, ref value, sizeof(int));
+        // 20: Win10 20H1+ / Win11; 19: Win10 pre-20H1
+        DwmSetWindowAttribute(hwnd, 20, ref value, sizeof(int));
+        DwmSetWindowAttribute(hwnd, 19, ref value, sizeof(int));
     }
 
     protected override void OnClosed(EventArgs e)
@@ -418,6 +432,7 @@ public partial class MainWindow : Window
         var app = (App)Application.Current;
         app.SwitchTheme();
         SetDarkTitleBar(app.IsDarkTheme);
-        ThemeBtn.Content = app.IsDarkTheme ? "浅色" : "深色";
+        SunIcon.Visibility = app.IsDarkTheme ? Visibility.Visible : Visibility.Collapsed;
+        MoonIcon.Visibility = app.IsDarkTheme ? Visibility.Collapsed : Visibility.Visible;
     }
 }

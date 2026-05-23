@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace UEPackageTool;
+namespace UEPluginBuildTool;
 
 public static class CommandBuilder
 {
