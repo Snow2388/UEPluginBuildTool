@@ -1,7 +1,7 @@
 # UE 插件编译工具
 
 > [!NOTE]
-> 本项目由 [Claude Code](https://claude.ai/code) 全量生成。AI 使用声明详见 [AI-DECLARATION.md](AI-DECLARATION.md)。
+> 本项目以及此文件由 [Claude Code](https://claude.ai/code) 全量生成。AI 使用声明详见 [AI-DECLARATION.md](AI-DECLARATION.md)。
 
 用于编译和打包 Unreal Engine 插件的 GUI 工具，免去手动构造 RunUAT 命令行的麻烦。
 
